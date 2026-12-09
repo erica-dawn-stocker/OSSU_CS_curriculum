@@ -1,5 +1,5 @@
 ## 1 - Online Listener
-```
+```jsx
 useEffect(() => {
     // Add event listener when component mounts
     window.addEventListener("online", handleOnline);
@@ -10,7 +10,7 @@ useEffect(() => {
 ```
 
 ## 2 - Resize Listener
-```
+```jsx
 useEffect(() => {
     // Set up resize event listener
     window.addEventListener('resize', handleResize);
@@ -21,7 +21,7 @@ useEffect(() => {
 ```
 
 ## 3 - Timer
-```
+```jsx
 useEffect(() => {
     // Start interval
     const intervalId = setInterval(() => {
@@ -33,7 +33,7 @@ useEffect(() => {
 ```
 
 ## 4 - Changing Dependency
-```
+```jsx
 useEffect(() => {
     // Log current search term 
     console.log(searchTerm);
@@ -54,7 +54,7 @@ useEffect(() => {
 | Starting a timeout | `clearTimeout()` |
 
 ## 6 - Remove Item by Value
-```
+```jsx
 // Remove every item equal to selectedItem 
 setCart((currentCart) => 
     currentCart.filter((item) => item !== selectedItem)
@@ -62,7 +62,7 @@ setCart((currentCart) =>
 ```
 
 ## 7 - Remove Item by Index
-```
+```jsx
 setCart((currentCart) => {
     // return array that excludes the clicked item
     return currentCart.filter((_, index) => index !== clickedIndex);
@@ -70,7 +70,7 @@ setCart((currentCart) => {
 ```
 
 ## 9 - Toggle an Item
-```
+```jsx
 const toggleItem = ({target}) => {
     const selectedItem = target.value;
 
@@ -88,7 +88,7 @@ const toggleItem = ({target}) => {
 ```
 
 ## 10 - Event Target
-```
+```jsx
 const handleChange = (event) => {
     // Get name from user input
     setName(event.target.value);
@@ -101,7 +101,7 @@ const handleChange = ({target}) => {
 ```
 
 ## 11 - Controlling Input
-```
+```jsx
 // User inputs name
 // onChange calls handleChange
 // handleChange calls setName
@@ -123,7 +123,7 @@ const handleChange = ({ target }) => {
 ```
 
 ## 12 - Previous state
-```
+```jsx
 // Use the callback because the new state is 
 // based on the previous state
 setCount((previousCount) => previousCount + 1);
@@ -140,7 +140,7 @@ setCount((previousCount) => previousCount + 1);
 * The cleanup function belongs inside `useEffect` and must be returned from it.
 
 Corrected code:
-```
+```jsx
 export default function Timer() {
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -155,7 +155,7 @@ export default function Timer() {
 ```
 
 ## 15 - Fix Cleanup
-```
+```jsx
 useEffect(() => {
     window.addEventListener("online", handleOnline);
     // Clean up eventListener
@@ -169,7 +169,7 @@ useEffect(() => {
 React does not recognize the cleanup function because it is not return from within useEffect()
 
 Corrected Code:
-```
+```jsx
 useEffect(() => {
   window.addEventListener("resize", handleResize);
 
@@ -180,7 +180,7 @@ useEffect(() => {
 ```
 
 ## 17 - Time Scope
-```
+```jsx
 useEffect(() => {
     // Start interval from inside useEffect
     const intervalId = setInterval(() => {
@@ -214,7 +214,7 @@ useEffect(() => {
 }, []);
 
 ## 20 - Small Timer Component
-```
+```jsx
 import { useState, useEffect } from "react"
 
 export default function SmallTimer() {
